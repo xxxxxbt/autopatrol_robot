@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <!-- 引入别的宏文件,这个是用来添加惯性的 -->
+    <xacro:include filename="$(find xbot_description)/urdf/xbot/common_inertia.xacro"/>
+    <!-- 定义一个宏文件 -->
+    <xacro:macro name="base_xacro" params="radius length">
+    <!-- 虚拟部件，让整体可以在地面上而不是嵌入到地里,记得rviz2里头坐标系要选成这个 -->
+        <link name="base_footprint"/>
+    <!-- 机器人身体部分 -->
+        <link name="base_link">
+            <!-- 部件的外观描述 -->
+            <visual>
+                <!-- 沿着自己几何中心的偏移和旋转量 -->
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+                <!-- 几何形状 -->
+                <geometry>
+                    <!-- 圆柱体，单位是m -->
+                    <cylinder radius="${radius}" length="${length}"/>
+                </geometry>
+                <!-- 材质颜色 -->
+                <material name="white">
+                    <!-- 三原色和透明度 -->
+                    <color rgba="1.0 1.0 1.0 0.5"/>
+                </material>
+            </visual> 
+            <!-- 以下是碰撞，可以和visual完全一样，复杂的时候也可以进行简化 -->
+            <collision>
+                <!-- 沿着自己几何中心的偏移和旋转量 -->
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+                <!-- 几何形状 -->
+                <geometry>
+                    <!-- 圆柱体，单位是m -->
+                    <cylinder radius="${radius}" length="${length}"/>
+                </geometry>
+                <!-- 材质颜色 -->
+                <material name="white">
+                    <!-- 三原色和透明度 -->
+                    <color rgba="1.0 1.0 1.0 0.5"/>
+                </material>
+            </collision>    
+
+            <!-- 调用宏文件 -->
+            <xacro:cylinder_inertia m="1.0" r="${radius}" h="${length}"/>
+
+        </link>
+
+        <joint name="joint_name" type="fixed">
+            <origin xyz="0.0 0.0 ${length/2.0+0.032-0.001}" rpy="0.0 0.0 0.0"/>
+            <parent link="base_footprint"/>
+            <child link="base_link"/>
+        </joint>
+    </xacro:macro>
+
+</robot>
