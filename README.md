@@ -27,12 +27,11 @@
 该巡检机器人要能够在不同的目标点之间进行循环移动，每到达一个目标点后首先通过语音播放到达的目标点信息，接着通过摄像头采集一张实时的图像并保存到本地。
 
 各功能包功能如下：
-- fishbot_description 机器人描述文件，包含仿真相关配置
-- fishbot_navigation2 机器人导航配置文件
-- fishbot_application 机器人导航应用 Python 代码
-- fishbot_application_cpp 机器人导航应用 C++ 代码
-- autopatrol_interfaces  自动巡检相关接口
-- autopatrol_robot  自动巡检实现功能包
+- xbot_description 机器人描述文件，包含仿真相关配置
+- xbot_navigation2 机器人导航配置文件
+- xbot_application 机器人导航应用 Python 代码
+- autopartol_interfaces  自动巡检相关接口
+- autopartol_robot  自动巡检实现功能包
 
 ## 2.使用方法
 
